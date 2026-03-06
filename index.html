@@ -14,7 +14,7 @@
             user-select: none;
             touch-action: none;
         }
-        canvas { display: block; }
+        canvas { display: block; position: relative; z-index: 1; }
 
         /* === SPLASH SCREEN === */
         #splash-screen {
@@ -26,7 +26,7 @@
         #splash-screen.fade-out { opacity: 0; pointer-events: none; }
         .splash-title {
             font-family: 'Orbitron', monospace;
-            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-size: clamp(1.8rem, 8vw, 5rem);
             font-weight: 900;
             background: linear-gradient(135deg, #fff 0%, #38bdf8 40%, #0ea5e9 60%, #fff 100%);
             background-size: 200% 200%;
@@ -34,6 +34,8 @@
             animation: shimmer 3s ease-in-out infinite;
             text-shadow: 0 0 60px rgba(14,165,233,0.5);
             letter-spacing: 4px;
+            padding: 0 16px;
+            text-align: center;
         }
         .splash-subtitle {
             font-family: 'Heebo', sans-serif;
@@ -82,6 +84,7 @@
             color: rgba(255,255,255,0.4);
             font-size: 0.85rem;
             text-align: center;
+            padding: 0 16px;
             line-height: 1.8;
         }
 
@@ -188,6 +191,24 @@
             transition: all 0.2s;
         }
         .hud-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+
+        /* === MOBILE RESPONSIVE === */
+        @media (max-width: 500px) {
+            #hud { padding: 8px 10px; }
+            .hud-panel { padding: 8px 12px; border-radius: 12px; }
+            .hud-rank { font-size: 1.6rem; }
+            .hud-level { font-size: 0.6rem; letter-spacing: 2px; }
+            .speed-bar-bg { width: 80px; }
+            .hud-timer { font-size: 1rem; }
+            .hud-btn { padding: 5px 10px; font-size: 0.7rem; }
+            .end-card { padding: 28px 24px; }
+            .end-rank-num { font-size: 3.5rem; }
+            .end-stats { gap: 16px; padding: 12px 8px; }
+            .stat-val { font-size: 1.2rem; }
+            .end-btn { padding: 12px 28px; font-size: 1rem; }
+            .countdown-num { font-size: 5rem; }
+            .countdown-go { font-size: 4rem; }
+        }
 
         /* === COUNTDOWN === */
         #countdown-overlay {
@@ -336,30 +357,41 @@
 
         /* === MOBILE CONTROLS === */
         #mobile-controls {
-            position: absolute; bottom: 24px; left: 0; right: 0;
-            display: none; justify-content: space-between;
-            padding: 0 24px; pointer-events: none; z-index: 20;
+            position: absolute; bottom: 28px; left: 0; right: 0;
+            direction: ltr;
+            display: none; justify-content: center; align-items: flex-end;
+            gap: 16px;
+            padding: 0 20px; pointer-events: none; z-index: 20;
+        }
+        @media (pointer: coarse), (max-width: 768px) {
+            #mobile-controls { display: flex !important; }
         }
         .touch-btn {
-            width: 64px; height: 64px;
-            background: rgba(255,255,255,0.08);
-            border: 2px solid rgba(255,255,255,0.15);
+            width: 72px; height: 72px;
+            background: rgba(0,20,45,0.75);
+            border: 2px solid rgba(255,255,255,0.45);
             border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            color: white; font-size: 22px;
+            color: #fff; font-size: 26px;
             pointer-events: auto;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
             transition: all 0.15s;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
         }
         .touch-btn:active {
-            background: rgba(14,165,233,0.4);
-            border-color: #0ea5e9;
-            transform: scale(0.92);
+            background: rgba(14,165,233,0.6);
+            border-color: #38bdf8;
+            transform: scale(0.9);
         }
-        .touch-btn-boost {
-            width: 72px; height: 72px;
-            background: rgba(14,165,233,0.15);
-            border-color: rgba(14,165,233,0.3);
+        .touch-btn-forward {
+            width: 88px; height: 88px;
+            font-size: 32px;
+            background: rgba(14,100,180,0.5);
+            border-color: rgba(56,189,248,0.6);
+            margin-bottom: 8px;
+            box-shadow: 0 4px 20px rgba(14,165,233,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
         }
 
         /* === NOTIFICATIONS === */
@@ -445,11 +477,9 @@
 
 <!-- Mobile Controls -->
 <div id="mobile-controls">
-    <div style="display:flex; gap:12px;">
-        <div id="btn-left" class="touch-btn">◀</div>
-        <div id="btn-right" class="touch-btn">▶</div>
-    </div>
-    <div id="btn-accel" class="touch-btn touch-btn-boost">⚡</div>
+    <div id="btn-left" class="touch-btn">◀</div>
+    <div id="btn-accel" class="touch-btn touch-btn-forward">▲</div>
+    <div id="btn-right" class="touch-btn">▶</div>
 </div>
 
 <script>
